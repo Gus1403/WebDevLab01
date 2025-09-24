@@ -51,18 +51,23 @@ if st.button("Get Result"):  #NEW
 
 # GoEvaAI Widget Integration - EXTRA CREDIT CUSTOMIZATION
 components.html("""
-<script src="https://www.goeva.ai/widget.js"></script>
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    if (typeof goeva !== 'undefined') {
-      goeva.init({
-        agentId: 'cca3a3c2-fa88-4e16-ba34-9a0e8d49917b',
-        position: 'bottom-right'
-      });
-    }
-  });
+  (function(){
+    try {
+      var parentDoc = (window.parent && window.parent.document) ? window.parent.document : document;
+      if (!parentDoc.querySelector('script[data-goeva-widget="true"]')) {
+        var s = parentDoc.createElement('script');
+        s.src = 'https://www.goeva.ai/widget.js';
+        s.async = true;
+        s.setAttribute('data-goeva-widget','true');
+        s.onload = function(){
+          try { if (window.parent && window.parent.goeva) { window.parent.goeva.init({ agentId: 'cca3a3c2-fa88-4e16-ba34-9a0e8d49917b', position: 'bottom-right' }); } } catch(e) { }
+        };
+        parentDoc.head.appendChild(s);
+      }
+    } catch(e) {}
+  })();
 </script>
-<div id="goeva-widget-container"></div>
 """, height=0)
 
 
